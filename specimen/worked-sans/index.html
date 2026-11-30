@@ -4,7 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Worked Sans Specimen</title>
+<<<<<<< Updated upstream
+=======
+<meta name="description" content="Worked Sans: Work Sans, worn in by hand. A remix from Type-Remix.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Type-Remix">
+<meta property="og:title" content="Worked Sans · Type-Remix">
+<meta property="og:description" content="Work Sans, worn in by hand. A remix from Type-Remix.">
+<meta property="og:image" content="https://type-remix.juanemo.com/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Type-Remix, type-remix.juanemo.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://type-remix.juanemo.com/assets/og-image.jpg">
+<script>document.documentElement.classList.add('ld');setTimeout(()=>document.documentElement.classList.remove('ld'),6000)</script>
+>>>>>>> Stashed changes
 <style>
+/* while the font loads and the title is sized, hide it and show three small dots instead of a small flash of type */
+.ld-dots{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;gap:8px;pointer-events:none;transition:opacity .3s}
+.ld-dots i{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.25;animation:ldp 1s ease-in-out infinite}
+.ld-dots i:nth-child(2){animation-delay:.15s}.ld-dots i:nth-child(3){animation-delay:.3s}
+@keyframes ldp{0%,100%{opacity:.2;transform:translateY(0)}40%{opacity:.8;transform:translateY(-4px)}}
+html:not(.ld) .ld-dots{opacity:0}
+@media (prefers-reduced-motion:reduce){.ld-dots i{animation:none;opacity:.5}}
+.hstage{position:relative}
+.hname{transition:opacity .45s ease}.ld .hname{opacity:0}
+
 /* Layout idea: a black-and-white masthead where the name cycles through the font's axes, then full-bleed proof sections with riso inks on white. Every section is filled from the font's own data. */
 :root{
   --paper:#ffffff; --ink:#111111; --muted:#76766f; --rule:#e2e2dd; --tint:#f4f4f0;
@@ -43,6 +68,9 @@ section{padding:clamp(48px,calc(7*var(--vw)),110px) var(--gut)}
 .getbtn.on{background:var(--ink);color:var(--paper);box-shadow:0 0 0 1px rgba(255,255,255,.35),0 6px 18px rgba(0,0,0,.18)}
 .getbtn:hover{background:var(--ink);color:var(--paper)}
 @media (prefers-reduced-motion:reduce){.getbtn{transition:none}}
+/* the font's name, always in view: a pill centred in the top bar, set in the font itself */
+.getbtn.namepill{left:50%;right:auto;transform:translateX(-50%);white-space:nowrap}
+@media (max-width:700px){.getbtn.namepill{top:calc(clamp(10px,calc(1.6*var(--vw)),22px) + 50px)}}
 @media (max-width:700px){.hmeta{min-height:40px}.hmeta>span{display:none}.hmeta>span:last-child{display:none}}
 
 /* hero */
@@ -146,7 +174,7 @@ section{padding:clamp(48px,calc(7*var(--vw)),110px) var(--gut)}
 
 /* labels, body copy, captions and buttons in the UI sans */
 .small,.head p,.hcap,.axc,.btn,figcaption,#get,.pad .ax,.read,.ladder .m,.matrix>.h,.ital .row .m,.ed .n,.inst,.gauge{font-family:var(--ui);font-variation-settings:normal}
-.back,.getbtn{font-family:var(--ui)!important;font-variation-settings:normal!important;font-weight:500!important}
+.back,.getbtn:not(.namepill){font-family:var(--ui)!important;font-variation-settings:normal!important;font-weight:500!important}
 @media (max-width:900px){
   .head,.lgrid,#get{grid-template-columns:1fr}
   .head p{justify-self:start}
@@ -163,10 +191,11 @@ section{padding:clamp(48px,calc(7*var(--vw)),110px) var(--gut)}
 <body>
 <a class="getbtn back" id="backbtn" href="../index.html">← All remixes</a>
 <a class="getbtn" id="getbtn" href="#get">Get the font ↓</a>
+<a class="getbtn namepill" id="namepill" href="#top" title="Back to top">Worked Sans</a>
 <button class="getbtn snd" id="sndbtn" type="button" aria-pressed="true" aria-label="Sound on" title="Sound on"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 6h3l4-3v10l-4-3H2z" fill="currentColor"/><path class="w" d="M11 5.5a3.5 3.5 0 0 1 0 5M12.8 3.6a6 6 0 0 1 0 8.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path class="x" d="M11 6l4 4M15 6l-4 4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></button>
 <header class="hero" aria-labelledby="hname">
-  <div class="hmeta small"><span aria-hidden="true"></span><span id="htag">Worked Sans-Remix</span><span aria-hidden="true"></span></div>
-  <div class="hstage" id="hstage"><h1 class="hname" id="hname" aria-label="Worked Sans">Worked Sans</h1></div>
+  <div class="hmeta small"><span aria-hidden="true"></span><span id="htag" hidden>Worked Sans-Remix</span><span aria-hidden="true"></span></div>
+  <div class="hstage" id="hstage"><span class="ld-dots" aria-hidden="true"><i></i><i></i><i></i></span><h1 class="hname" id="hname" aria-label="Worked Sans">Worked Sans</h1></div>
   <p class="hcap" id="hcap"></p>
   <div class="axes" id="hfacts"><div class="axt small">What's in the font</div></div>
 </header>
@@ -284,7 +313,7 @@ document.documentElement.style.setProperty('--fv-ui',S.fv(ui,true));if(disp.wght
 document.title=`${NAME} Specimen`;
 
 /* floating download button: outlined at the top, filled once you scroll */
-{const g=[$('getbtn'),$('backbtn'),$('sndbtn')],on=()=>g.forEach(b=>b&&b.classList.toggle('on',scrollY>40));addEventListener('scroll',on,{passive:true});on()}
+{const g=[$('getbtn'),$('backbtn'),$('sndbtn'),$('namepill')],on=()=>g.forEach(b=>b&&b.classList.toggle('on',scrollY>40));addEventListener('scroll',on,{passive:true});on()}
 /* hero */
 $('htag').textContent=`${NAME}-Remix`;$('hcap').hidden=true;
 const hn=$('hname');hn.innerHTML=[...NAME].map(c=>`<span aria-hidden="true">${c===' '?'&nbsp;':S.esc(c)}</span>`).join('');const hs=[...hn.children];
@@ -303,7 +332,8 @@ const facts=$('hfacts');facts.classList.toggle('hasbrief',!!C.brief);
 if(C.base&&C.base.name)facts.insertAdjacentHTML('beforeend',`<div class="axc"><span class="small">Original</span><b>${S.esc(C.base.name)}</b><span class="d">${S.esc((C.remix&&C.remix.note)||'Remixed')}${C.base.by?`. Original by ${S.esc(C.base.by)}`:''}</span></div>`);
 if(C.brief)queueMicrotask(()=>facts.insertAdjacentHTML('beforeend',`<div class="axc brief"><span class="small">The brief</span><p>${S.esc(C.brief)}</p></div>`));
 A.forEach(a=>{const c=lab(a.tag);facts.insertAdjacentHTML('beforeend',`<div class="axc"><span class="small">${S.esc(L(a.tag))} axis · <code>${a.tag}</code></span><b>${+a.min.toFixed(1)} → ${+a.max.toFixed(1)}</b><span class="d">${S.esc(c.desc||`${ends(a.tag)[0]} to ${ends(a.tag)[1]}`)}</span></div>`)});
-document.fonts.ready.then(()=>{fitHero();
+/* wait for the hero's own font file, not just whatever has started loading, before sizing and showing it */
+((el,t0=performance.now())=>new Promise(res=>{const f=`100px ${getComputedStyle(el).fontFamily}`,go=()=>document.fonts.load(f,el.textContent||'A').then(r=>{if(r.length||performance.now()-t0>6000)res();else setTimeout(go,80)},()=>res());go()}))(hn).then(()=>document.fonts.ready).then(()=>{fitHero();requestAnimationFrame(()=>document.documentElement.classList.remove('ld'));
   if(!has){hs.forEach(s=>S.set(s,{}));kernAll();return}
   if(S.reduce){hs.forEach((s,i)=>S.set(s,S.allAt(i/(hs.length-1||1))));kernAll();return}
   const mo=C.heroMotion||{};
@@ -662,9 +692,6 @@ $('flic').textContent=C.license||'';
 .rp-vig.dk{background:radial-gradient(ellipse 115% 100% at 50% 45%,transparent 50%,rgba(0,0,0,.28) 80%,rgba(0,0,0,.5) 100%)}
 .rp-vig.dk::after{filter:invert(1);opacity:.14}
 .jf.dk .col a{color:var(--f-ink)}.jf.dk .col a:hover{color:#fff}
-.rp-clip.scroll{background:transparent}
-.rp-clip.scroll .rp-vig.dk{background:radial-gradient(ellipse 105% 90% at 50% 48%,rgba(255,255,255,.044) 0%,rgba(255,255,255,.016) 30%,transparent 45%,rgba(0,0,0,.4) 76%,rgba(0,0,0,.7) 100%)}
-.rp-clip.scroll .rp-vig.dk::after{opacity:.16;mask-image:radial-gradient(ellipse 110% 95% at 50% 48%,transparent 36%,#000 100%)}
 .jf.wide h2{white-space:nowrap;line-height:.9;letter-spacing:-.055em;font-size:calc(18*var(--vw));padding-bottom:.1em}
 .jf.dk .ph img{mix-blend-mode:normal;opacity:.92}
 .jtoast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,8px);background:#1d1d1f;color:#fbfbf9;padding:12px 20px;opacity:0;pointer-events:none;transition:.3s;z-index:90;font:500 11px/1.2 'IS',system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}
@@ -708,7 +735,6 @@ $('flic').textContent=C.license||'';
   document.documentElement.style.setProperty('--rp-dark-img',`url('${B}assets/paper-black-news.jpg')`);
   if(J.paper==='sections'){const h=document.querySelector('header.hero'),f=g('jf');
     if(h){h.classList.add('rp-clip');h.insertAdjacentHTML('afterbegin',layers)}
-    const sc=document.getElementById('scroll');if(sc){sc.classList.add('rp-clip');sc.insertAdjacentHTML('afterbegin',layers.replace(/"rp-(paper|vig)"/g,'"rp-$1 dk"'))}
     if(f){f.classList.add('wide');const h=g('jfTitle');h.innerHTML=`<span>${e(h.textContent)}</span>`;
       /* the title runs the full width, like the home page hero */
       const fit=()=>{const sp=h.firstChild,w=h.clientWidth;if(!w)return;h.style.fontSize='100px';h.style.fontSize=(100*w/sp.getBoundingClientRect().width*.995)+'px'};

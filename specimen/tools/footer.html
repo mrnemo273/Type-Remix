@@ -42,9 +42,6 @@
 .rp-vig.dk{background:radial-gradient(ellipse 115% 100% at 50% 45%,transparent 50%,rgba(0,0,0,.28) 80%,rgba(0,0,0,.5) 100%)}
 .rp-vig.dk::after{filter:invert(1);opacity:.14}
 .jf.dk .col a{color:var(--f-ink)}.jf.dk .col a:hover{color:#fff}
-.rp-clip.scroll{background:transparent}
-.rp-clip.scroll .rp-vig.dk{background:radial-gradient(ellipse 105% 90% at 50% 48%,rgba(255,255,255,.044) 0%,rgba(255,255,255,.016) 30%,transparent 45%,rgba(0,0,0,.4) 76%,rgba(0,0,0,.7) 100%)}
-.rp-clip.scroll .rp-vig.dk::after{opacity:.16;mask-image:radial-gradient(ellipse 110% 95% at 50% 48%,transparent 36%,#000 100%)}
 .jf.wide h2{white-space:nowrap;line-height:.9;letter-spacing:-.055em;font-size:calc(18*var(--vw));padding-bottom:.1em}
 .jf.dk .ph img{mix-blend-mode:normal;opacity:.92}
 .jtoast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,8px);background:#1d1d1f;color:#fbfbf9;padding:12px 20px;opacity:0;pointer-events:none;transition:.3s;z-index:90;font:500 11px/1.2 'IS',system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}
@@ -88,7 +85,6 @@
   document.documentElement.style.setProperty('--rp-dark-img',`url('${B}assets/paper-black-news.jpg')`);
   if(J.paper==='sections'){const h=document.querySelector('header.hero'),f=g('jf');
     if(h){h.classList.add('rp-clip');h.insertAdjacentHTML('afterbegin',layers)}
-    const sc=document.getElementById('scroll');if(sc){sc.classList.add('rp-clip');sc.insertAdjacentHTML('afterbegin',layers.replace(/"rp-(paper|vig)"/g,'"rp-$1 dk"'))}
     if(f){f.classList.add('wide');const h=g('jfTitle');h.innerHTML=`<span>${e(h.textContent)}</span>`;
       /* the title runs the full width, like the home page hero */
       const fit=()=>{const sp=h.firstChild,w=h.clientWidth;if(!w)return;h.style.fontSize='100px';h.style.fontSize=(100*w/sp.getBoundingClientRect().width*.995)+'px'};
