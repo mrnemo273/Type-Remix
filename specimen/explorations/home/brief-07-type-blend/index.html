@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brief 07 · Type blend test · Type-Remix</title>
+<style>
+@font-face{font-family:'IS';src:url('../../../assets/InstrumentSans.woff2') format('woff2');font-weight:400 700;font-display:block}
+:root{--ink:#1d1d1f;--mid:#86868b}
+html,body{margin:0}
+body{font-family:'IS',system-ui,sans-serif;color:var(--ink);background:#fbfbf9}
+/* the home page paper, fixed behind everything, with its vignette */
+.paper,.vig{position:fixed;inset:0;pointer-events:none}
+.paper{z-index:-2;background:#fbfbf9 url('../../../assets/paper.jpg') repeat 0 0/627px 627px}
+.vig{z-index:-1;background:radial-gradient(ellipse 115% 100% at 50% 45%,transparent 52%,rgba(58,50,38,.07) 78%,rgba(40,33,24,.16) 100%)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:20px 32px;font:500 11px/1 'IS';letter-spacing:.12em;text-transform:uppercase;color:var(--mid)}
+.top a{font:600 13px/1 'IS';letter-spacing:0;text-transform:none;padding:11px 16px;border-radius:999px;border:2px solid var(--ink);color:var(--ink);text-decoration:none}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.col{padding:24px 32px 64px;border-left:1px dashed rgba(0,0,0,.18)}
+.col:first-child{border-left:0}
+.lbl{font:500 11px/1.5 'IS';letter-spacing:.12em;text-transform:uppercase;color:var(--mid);margin:0 0 28px}
+.lbl b{color:var(--ink);font-weight:600}
+h1{margin:0 0 .35em;font-weight:500;line-height:.9;letter-spacing:-.055em;white-space:nowrap}
+.intro p{margin:0 0 .8em;font-size:clamp(16px,1.25vw,20px);line-height:1.45;letter-spacing:-.01em;max-width:34em}
+/* 1. multiply: the near-black ink is multiplied into the paper */
+.o1 h1,.o1 .intro{mix-blend-mode:multiply;color:#1d1d1f}
+/* 2. multiply with lighter ink: a notch lighter so the paper's grain shows through */
+.o2 h1,.o2 .intro{mix-blend-mode:multiply;color:rgba(29,29,31,.86)}
+.zoom{margin-top:28px;font:500 11px/1 'IS';letter-spacing:.12em;text-transform:uppercase;color:var(--mid)}
+.zoom .z{margin-top:12px;height:220px;overflow:hidden;border:1px solid rgba(0,0,0,.12);position:relative}
+.zoom .z h1{font-size:520px;position:absolute;left:-30px;top:-120px}
+@media (max-width:800px){.cols{grid-template-columns:1fr}.col{border-left:0;border-top:1px dashed rgba(0,0,0,.18)}}
+</style></head><body>
+<div class="paper"></div><div class="vig"></div>
+<div class="top"><a href="../../index.html">&larr; Explorations</a><span>Brief 07 &middot; Type blend test</span><span></span></div>
+<div class="cols">
+  <section class="col o1"><p class="lbl"><b>1 &middot; Multiply</b><br>ink #1D1D1F, mix-blend-mode: multiply</p>
+    <h1 class="fit">Type-Remix</h1><div class="intro"><p>Type-Remix is a creative experiment in seeing what else a typeface can become. I start with an open-source font, add a new ingredient, and see where it takes me. I think of it like a producer remixing a track: the original is still there, but the personality shifts. Some fonts will get more than one remix, each with a different idea behind it.</p><p>We have more tools now to make type our own, so I don’t have to use a font exactly as it comes. I can shape it to better fit the voice and character of what I’m trying to say. This project gives me a place to play with that idea, taking fonts that can feel generic and pushing them somewhere more personal.</p></div>
+    <div class="zoom">Close-up<div class="z"><h1>Re</h1></div></div></section>
+  <section class="col o2"><p class="lbl"><b>2 &middot; Multiply, lighter ink</b><br>ink at 86%, mix-blend-mode: multiply</p>
+    <h1 class="fit">Type-Remix</h1><div class="intro"><p>Type-Remix is a creative experiment in seeing what else a typeface can become. I start with an open-source font, add a new ingredient, and see where it takes me. I think of it like a producer remixing a track: the original is still there, but the personality shifts. Some fonts will get more than one remix, each with a different idea behind it.</p><p>We have more tools now to make type our own, so I don’t have to use a font exactly as it comes. I can shape it to better fit the voice and character of what I’m trying to say. This project gives me a place to play with that idea, taking fonts that can feel generic and pushing them somewhere more personal.</p></div>
+    <div class="zoom">Close-up<div class="z"><h1>Re</h1></div></div></section>
+</div>
+<script>
+const fit=()=>document.querySelectorAll('h1.fit').forEach(h=>{h.style.fontSize='100px';const w=h.parentElement.clientWidth-64;h.style.fontSize=(100*w/h.scrollWidth*.995)+'px'});
+document.fonts.ready.then(fit);addEventListener('resize',fit);fit();
+</script></body></html>
